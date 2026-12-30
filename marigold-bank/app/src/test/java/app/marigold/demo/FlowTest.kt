@@ -24,6 +24,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import org.junit.rules.TestName
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -35,6 +36,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(qualifiers = "w392dp-h850dp-xhdpi")
 class FlowTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+    @get:Rule val testName = TestName()
     @get:Rule val folder = TemporaryFolder()
     private val clock = TestClock(START)
     private lateinit var repo: BankRepository
@@ -42,8 +44,29 @@ class FlowTest {
     @Before fun launch() {
         repo = BankRepository(File(folder.root, "bank.json"), clock) { IST }
         val session = Session(clock)
+        compose.mainClock.autoAdvance = false
         compose.setContent { MarigoldApp(repo, session, onBiometric = {}) }
-        compose.mainClock.advanceTimeBy(2_000)
+        if (testName.methodName.startsWith("splash")) return
+        compose.mainClock.advanceTimeBy(6_500)
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test fun `splash plays through, then slides to login`() {
+        var at = 0L
+        listOf(150, 500, 700, 850, 1000, 1250, 1500, 1900, 2300, 2650, 3300, 5100, 5500).forEach { ms ->
+            compose.mainClock.advanceTimeBy(ms - at)
+            at = ms.toLong()
+            shot("splash-%04d".format(ms))
+        }
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.onNodeWithText("Welcome back").assertIsDisplayed()
+    }
+
+    @Test fun `splash can be skipped with a tap`() {
+        compose.mainClock.advanceTimeBy(300)
+        compose.onNodeWithContentDescription("Marigold Bank, portfolio demo").performClick()
+        compose.mainClock.advanceTimeBy(700)
+        compose.onNodeWithText("Welcome back").assertIsDisplayed()
     }
 
     private fun shot(name: String) {

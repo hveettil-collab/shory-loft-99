@@ -33,6 +33,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
@@ -77,22 +80,21 @@ fun DemoStrip() {
     )
 }
 
-/** The Marigold flower. [bloom] runs from 0 (closed) to 1 (open). */
+/** One upright petal of a flower with radius [r] centred on [c]. */
+fun petalPath(c: Offset, r: Float) = Path().apply {
+    moveTo(c.x, c.y - r * .3f)
+    cubicTo(c.x - r * .3f, c.y - r * .5f, c.x - r * .3f, c.y - r * .85f, c.x, c.y - r)
+    cubicTo(c.x + r * .3f, c.y - r * .85f, c.x + r * .3f, c.y - r * .5f, c.x, c.y - r * .3f)
+    close()
+}
+
+/** The brand mark: a white marigold on an orange tile, the same as the app icon. */
 @Composable
-fun Logo(size: Dp, modifier: Modifier = Modifier, bloom: Float = 1f) {
+fun Logo(size: Dp, modifier: Modifier = Modifier) {
     Canvas(modifier.size(size)) {
-        val r = this.size.minDimension / 2
-        val c = center
-        val petal = Path().apply {
-            moveTo(c.x, c.y)
-            cubicTo(c.x - r * .36f, c.y - r * .3f, c.x - r * .36f, c.y - r * .75f, c.x, c.y - r * .97f)
-            cubicTo(c.x + r * .36f, c.y - r * .75f, c.x + r * .36f, c.y - r * .3f, c.x, c.y)
-            close()
-        }
-        repeat(8) { i ->
-            rotate(i * 45f * bloom, c) { drawPath(petal, if (i % 2 == 0) Palette.Amber else Palette.Ember) }
-        }
-        drawCircle(Palette.Navy, r * .26f * bloom, c)
+        drawRoundRect(Brush.verticalGradient(Palette.TileColors), cornerRadius = CornerRadius(this.size.width * .24f))
+        val petal = petalPath(center, this.size.width * .36f)
+        repeat(8) { i -> rotate(i * 45f, center) { drawPath(petal, Color.White) } }
     }
 }
 

@@ -38,6 +38,7 @@ object Palette {
     val Scrim = Color(0x99201A1A)
 
     val Brand = Brush.verticalGradient(listOf(Color(0xFFE04E17), Color(0xFFC93A0E)))
+    val TileColors = listOf(Color(0xFFF08A1C), Color(0xFFD6370F))
     val Header = Brush.verticalGradient(listOf(Peach, PeachSoft))
 }
 

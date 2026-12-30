@@ -1,5 +1,10 @@
 package app.marigold.demo.ui
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -64,9 +69,16 @@ fun MarigoldApp(repo: BankRepository, session: Session, onBiometric: (() -> Unit
     MarigoldTheme {
         Column(Modifier.fillMaxSize().background(Palette.Page)) {
             DemoStrip()
-            Box(Modifier.weight(1f)) {
+            AnimatedContent(
+                splashDone,
+                Modifier.weight(1f),
+                transitionSpec = {
+                    slideInHorizontally(tween(400)) { it } togetherWith slideOutHorizontally(tween(400)) { -it }
+                },
+                label = "splash",
+            ) { ready ->
                 when {
-                    !splashDone -> SplashScreen { splashDone = true }
+                    !ready -> SplashScreen { splashDone = true }
                     !loggedIn -> LoginScreen(repo, session, onBiometric)
                     else -> LoggedIn(repo, session)
                 }

@@ -28,6 +28,7 @@ Cards, investments, loans, bills and QR are placeholder screens.
 
 - Sending money comes first on the home screen, ahead of offers.
 - The raised centre button is Transfer, and its bar is solid, so it never covers content.
+- The opening animation can be skipped with a tap, and doesn't play when animations are turned off.
 - Balances start hidden, and hidden amounts don't reveal their length.
 - A "Demo" strip stays on every screen, and receipts carry their own demo label. Please keep both.
 
