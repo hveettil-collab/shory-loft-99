@@ -1,0 +1,7 @@
+<resources>
+    <color name="launch_background">#FFFBF9F8</color>
+    <color name="launcher_background">#FFFFF1E6</color>
+    <style name="Theme.Marigold" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/launch_background</item>
+    </style>
+</resources>
