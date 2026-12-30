@@ -101,7 +101,7 @@ class FlowTest {
         login()
         compose.onNodeWithText("As of 30 Dec 2026, 8:05 PM").assertIsDisplayed()
         compose.onNodeWithContentDescription("Show balance").performClick()
-        compose.onNodeWithText("₹1,12,853.15").assertIsDisplayed()
+        compose.onNodeWithText("₹6,200.00").assertIsDisplayed()
         shot("03-home")
 
         tap("Transfer")
@@ -120,7 +120,7 @@ class FlowTest {
         pin("1234")
         compose.onNodeWithText("DEMO RECEIPT · NO MONEY MOVED").assertIsDisplayed()
         shot("07-receipt")
-        assertEquals(82_640_75L - 1_250_50L, repo.state.value.account("sav")!!.balancePaise)
+        assertEquals(5_000_00L - 1_250_50L, repo.state.value.account("sav")!!.balancePaise)
 
         compose.onNodeWithText("Done").performScrollTo().performClick()
         tap("Accounts")
@@ -146,13 +146,13 @@ class FlowTest {
         clock.ms += 61_000
         compose.mainClock.advanceTimeBy(6_000)
         compose.onNodeWithText("Sent").performScrollTo().assertIsDisplayed()
-        assertEquals(30_312_40L, repo.state.value.account("hol")!!.balancePaise)
+        assertEquals(1_300_00L, repo.state.value.account("hol")!!.balancePaise)
     }
 
     @Test fun `quick balance needs the PIN, hides again, and does not log in`() {
         tap("Quick view balance")
         pin("1234")
-        compose.onNodeWithText("₹1,12,853.15").assertIsDisplayed()
+        compose.onNodeWithText("₹6,200.00").assertIsDisplayed()
         shot("14-quick-balance")
         compose.mainClock.advanceTimeBy(11_000)
         compose.onNodeWithText("Quick view balance").assertIsDisplayed()

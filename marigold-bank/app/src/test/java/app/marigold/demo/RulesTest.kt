@@ -78,6 +78,7 @@ class RulesTest {
         state.accounts.forEach { account ->
             val rows = state.statement(account.id)
             assertEquals(account.balancePaise, rows.first().balanceAfterPaise)
+            assertTrue(rows.all { it.balanceAfterPaise >= 0 })
             rows.zipWithNext { newer, older ->
                 val signed = if (newer.direction == Direction.CREDIT) newer.amountPaise else -newer.amountPaise
                 assertEquals(newer.balanceAfterPaise, older.balanceAfterPaise + signed)
@@ -101,7 +102,7 @@ class RulesTest {
         val total = repo.state.value.totalPaise
         repo.transfer(pay(1_000_00, own = "hol"))
         assertEquals(total, repo.state.value.totalPaise)
-        assertEquals(31_212_40L, balance("hol"))
+        assertEquals(2_200_00L, balance("hol"))
         assertEquals(0, TransferRules.sentToday(repo.state.value, START, IST))
     }
 
@@ -140,17 +141,17 @@ class RulesTest {
     }
 
     @Test fun `scheduled transfer fails cleanly without funds`() {
-        repo.transfer(pay(80_000_00), START + 1)
-        repo.transfer(pay(50_000_00))
+        repo.transfer(pay(4_000_00), START + 1)
+        repo.transfer(pay(2_000_00))
         clock.ms += 10
         repo.runDueTransfers()
         assertEquals(ScheduleStatus.FAILED, repo.state.value.scheduled.single().status)
-        assertEquals(32_640_75L, balance())
+        assertEquals(3_000_00L, balance())
     }
 
     @Test fun `unreadable file falls back to seed data`() {
         file.writeText("{ nope")
-        assertEquals(82_640_75L, open().state.value.account("sav")!!.balancePaise)
+        assertEquals(5_000_00L, open().state.value.account("sav")!!.balancePaise)
     }
 
     @Test fun `PIN locks after three misses, then recovers`() {
