@@ -125,7 +125,7 @@ class FlowTest {
         compose.onNodeWithText("Done").performScrollTo().performClick()
         tap("Accounts")
         shot("08-accounts")
-        compose.onNodeWithText("Everyday Savings", substring = true).performClick()
+        compose.onNodeWithText("Business Current", substring = true).performClick()
         shot("09-account")
         tap("Statement")
         compose.onNodeWithText("Leela Rao").assertIsDisplayed()

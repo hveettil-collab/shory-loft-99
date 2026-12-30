@@ -7,6 +7,7 @@ import java.io.File
 import java.time.Clock
 
 class DemoApp : Application() {
-    val repository by lazy { BankRepository(File(filesDir, "bank.json"), Clock.systemUTC()) }
+    // The file name changes with the seed data, so an update starts from the new accounts.
+    val repository by lazy { BankRepository(File(filesDir, "bank-v2.json"), Clock.systemUTC()) }
     val session by lazy { Session(Clock.systemUTC()) }
 }

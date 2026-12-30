@@ -21,14 +21,14 @@ object Seed {
         Row("sav", "Arjun Nair", "Transfer to ••7025", 5_000_00, false, 316, true),
         Row("sav", "Cinema Nine", "UPI payment", 420_00, false, 340),
         Row("sav", "Refund: Loom Store", "Card refund", 1_099_00, true, 410),
-        Row("hol", "Interest", "Quarterly interest", 212_40, true, 700),
+        Row("hol", "Loom Traders", "Cash deposit", 212_40, true, 700),
         Row("hol", "Opening deposit", "Cash deposit", 30_000_00, true, 2100),
     )
 
     fun create(now: Long): BankState {
         val accounts = listOf(
-            Account("sav", "Everyday Savings", "500100024821", 82_640_75),
-            Account("hol", "Holiday Fund", "500100037706", 30_212_40),
+            Account("sav", "Business Current", "500100024821", 82_640_75),
+            Account("hol", "Reserve Current", "500100037706", 30_212_40),
         )
         // Walk back from today's balance so every "balance after" adds up.
         val running = accounts.associate { it.id to it.balancePaise }.toMutableMap()

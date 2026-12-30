@@ -13,8 +13,8 @@ android {
         applicationId = "app.marigold.demo"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2-demo"
+        versionCode = 4
+        versionName = "1.3-demo"
     }
 
     buildTypes {

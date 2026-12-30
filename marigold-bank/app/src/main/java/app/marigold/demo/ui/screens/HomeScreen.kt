@@ -103,7 +103,7 @@ fun HomeScreen(
                     ActionTile(Lucide.UserRound, "To self", "↓") { onTransfer(MODE_SELF) }
                 }
             }
-            Segments(listOf("Save", "Invest", "Borrow", "Shop"), segment) { segment = it }
+            Segments(listOf("Accounts", "Invest", "Borrow", "Shop"), segment) { segment = it }
             Panel {
                 when (segment) {
                     0 -> state.accounts.forEachIndexed { i, a ->
@@ -182,7 +182,7 @@ private fun BalanceHeader(
             }
         }
         Spacer(Modifier.height(Space.lg))
-        Text("Total savings", color = Palette.InkSoft, style = MaterialTheme.typography.bodyLarge)
+        Text("Total balance", color = Palette.InkSoft, style = MaterialTheme.typography.bodyLarge)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Amount(state.totalPaise, Modifier.weight(1f), hidden = hidden)
             IconButton(onToggle) {

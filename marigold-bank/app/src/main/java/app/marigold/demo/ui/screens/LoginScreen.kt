@@ -268,7 +268,7 @@ private class Banner(val icon: ImageVector, val title: String, val text: String,
 private val banners = listOf(
     Banner(Lucide.ShieldAlert, "Dial 1930", "India's helpline for online financial fraud", Palette.Sky),
     Banner(Lucide.ShieldCheck, "Keep your PIN private", "A real bank never asks for it by phone", Palette.Lilac),
-    Banner(Lucide.PiggyBank, "Save a little each month", "Move money to your Holiday Fund", Palette.Coral),
+    Banner(Lucide.PiggyBank, "Keep something in reserve", "Move money to your Reserve Current", Palette.Coral),
 )
 
 @Composable

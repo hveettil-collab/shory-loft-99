@@ -57,12 +57,12 @@ import com.composables.icons.lucide.Send
 fun AccountsScreen(state: BankState, repo: BankRepository, onAccount: (String) -> Unit, onPreview: (String) -> Unit) {
     Page("My accounts", null) {
         Panel {
-            Text("Total savings", color = Palette.InkSoft, style = MaterialTheme.typography.bodyLarge)
+            Text("Total balance", color = Palette.InkSoft, style = MaterialTheme.typography.bodyLarge)
             Amount(state.totalPaise)
             UpdatedAt(state, repo)
         }
         Panel(color = Palette.Coral) {
-            Text("${state.accounts.size} savings accounts", style = MaterialTheme.typography.titleMedium)
+            Text("${state.accounts.size} current accounts", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(Space.md))
             state.accounts.forEachIndexed { i, a ->
                 if (i > 0) Spacer(Modifier.height(Space.sm))
@@ -96,7 +96,7 @@ fun AccountScreen(
     val account = state.account(id) ?: return
     Page(account.name, onBack) {
         Panel {
-            Text("Savings account ••${account.last4}", style = MaterialTheme.typography.titleSmall)
+            Text("Current account ••${account.last4}", style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(Space.sm))
             Text("Available balance", color = Palette.InkSoft, style = MaterialTheme.typography.bodyMedium)
             Amount(account.balancePaise)
