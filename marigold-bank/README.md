@@ -4,15 +4,16 @@ An offline Android banking app built as a portfolio piece, in Kotlin and Jetpack
 **Marigold is a fictional bank.** All data is invented, there is no API, and the app doesn't
 request internet access.
 
-| Home | Transfer | Receipt | Statement |
-|---|---|---|---|
-| ![Home](docs/screens/home.png) | ![Transfer](docs/screens/transfer.png) | ![Receipt](docs/screens/receipt.png) | ![Statement](docs/screens/statement.png) |
+| Login | Home | Transfer | Receipt | Statement |
+|---|---|---|---|---|
+| ![Login](docs/screens/login.png) | ![Home](docs/screens/home.png) | ![Transfer](docs/screens/transfer.png) | ![Receipt](docs/screens/receipt.png) | ![Statement](docs/screens/statement.png) |
 
-**Demo PIN: 1234**
+**Demo PIN: 1234**, or choose **Explore** on the login screen to go straight in
 
 ## What works
 
 - PIN login on a shuffled keypad, with a 30-second lock after three misses, or biometrics
+- Quick balance before login: asks for the PIN, then hides again after 10 seconds
 - Log out after two minutes in the background
 - Accounts, statements, money in/out filters and a chart
 - Transfers to a bank account, mobile number, saved payee or your own account

@@ -61,13 +61,13 @@ class FlowTest {
     private fun type(label: String, text: String) =
         compose.onNode(hasText(label) and hasSetTextAction()).performScrollTo().performTextInput(text)
     private fun login() {
-        tap("Log in with PIN")
+        tap("PIN")
         pin("1234")
     }
 
     @Test fun `wrong PIN shows tries left`() {
         shot("01-login")
-        tap("Log in with PIN")
+        tap("PIN")
         pin("9")
         shot("02-pin")
         pin("999")
@@ -126,6 +126,37 @@ class FlowTest {
         assertEquals(30_312_40L, repo.state.value.account("hol")!!.balancePaise)
     }
 
+    @Test fun `quick balance needs the PIN, hides again, and does not log in`() {
+        tap("Quick view balance")
+        pin("1234")
+        compose.onNodeWithText("₹1,12,853.15").assertIsDisplayed()
+        shot("14-quick-balance")
+        compose.mainClock.advanceTimeBy(11_000)
+        compose.onNodeWithText("Quick view balance").assertIsDisplayed()
+    }
+
+    @Test fun `explore opens the app without a PIN`() {
+        tap("Explore")
+        tap("Explore without a PIN")
+        compose.onNodeWithText("Hello, Asha").assertIsDisplayed()
+    }
+
+    @Test fun `login shortcuts open and come back`() {
+        tap("Scan QR")
+        compose.onNodeWithText("Not part of this demo").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Back").performClick()
+        compose.onNodeWithContentDescription("Show more shortcuts").performScrollTo().performClick()
+        compose.onNodeWithText("Electricity").performScrollTo().assertIsDisplayed()
+        shot("15-shortcuts")
+    }
+
+    @Test @Config(qualifiers = "w340dp-h600dp-xhdpi") fun `login fits a small phone by scrolling`() {
+        shot("16-login-small")
+        compose.onNodeWithText("Mobile recharge").performScrollTo().assertIsDisplayed()
+        login()
+        compose.onNodeWithText("Hello, Asha").assertIsDisplayed()
+    }
+
     @Test fun `new payee is checked, then saved`() {
         login()
         tap("Add payee")
@@ -145,6 +176,6 @@ class FlowTest {
         tap("More")
         shot("13-more")
         tap("Log out")
-        compose.onNodeWithText("Log in with PIN").assertIsDisplayed()
+        compose.onNodeWithText("Welcome back").assertIsDisplayed()
     }
 }

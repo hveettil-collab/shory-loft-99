@@ -13,8 +13,8 @@ android {
         applicationId = "app.marigold.demo"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0-demo"
+        versionCode = 2
+        versionName = "1.1-demo"
     }
 
     buildTypes {
@@ -31,7 +31,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     testOptions.unitTests.isIncludeAndroidResources = true
     dependenciesInfo { includeInApk = false }
 }
