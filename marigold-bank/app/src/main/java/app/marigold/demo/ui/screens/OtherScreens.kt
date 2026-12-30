@@ -98,7 +98,7 @@ fun MoreScreen(state: BankState, onReset: () -> Unit, onLogout: () -> Unit, onPr
     var confirming by rememberSaveable { mutableStateOf(false) }
     Page("More", null) {
         Panel {
-            ListRow(state.customerName, "Invented customer", null, { Avatar(state.customerName, 48.dp, Palette.Navy, Color.White) })
+            ListRow(state.customerName, "Invented business", null, { Avatar(state.customerName, 48.dp, Palette.Navy, Color.White) })
         }
         Panel {
             ListRow("Cards", "Preview", { onPreview("Cards") }, { DuoIcon(Lucide.CreditCard) })

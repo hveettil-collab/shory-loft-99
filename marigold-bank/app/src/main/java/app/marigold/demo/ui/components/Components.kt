@@ -308,7 +308,7 @@ fun Amount(
 
 @Composable
 fun Avatar(name: String, size: Dp = 44.dp, color: Color = Palette.PeachSoft, ink: Color = Palette.Ember) {
-    val initials = name.split(" ").filter { it.isNotEmpty() }.take(2).joinToString("") { it.take(1) }.uppercase()
+    val initials = name.split(" ").filter { it.firstOrNull()?.isLetter() == true }.take(2).joinToString("") { it.take(1) }.uppercase()
     Box(Modifier.size(size).clip(CircleShape).background(color), Alignment.Center) {
         Text(initials, color = ink, style = MaterialTheme.typography.labelLarge)
     }

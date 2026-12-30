@@ -173,7 +173,7 @@ private fun BalanceHeader(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Logo(40.dp)
             Text(
-                "Hello, ${state.customerName.substringBefore(' ')}",
+                state.customerName,
                 Modifier.weight(1f).padding(start = Space.md),
                 style = MaterialTheme.typography.titleMedium,
             )

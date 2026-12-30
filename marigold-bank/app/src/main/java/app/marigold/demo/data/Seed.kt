@@ -10,18 +10,18 @@ object Seed {
     )
 
     private val rows = listOf(
-        Row("sav", "Tea Junction", "UPI payment", 85_00, false, 27),
+        Row("sav", "Button Corner", "UPI payment", 85_00, false, 27),
         Row("sav", "Meera Pillai", "Transfer to ••4410", 2_500_00, false, 50, true),
-        Row("sav", "Metro Card", "Card top-up", 500_00, false, 76),
-        Row("sav", "Ravi Shah", "UPI received", 1_200_00, true, 101),
-        Row("sav", "Green Basket", "Card payment", 1_846_50, false, 125),
+        Row("sav", "Thread House", "UPI payment", 500_00, false, 76),
+        Row("sav", "Ravi Shah", "Blouse stitching", 1_200_00, true, 101),
+        Row("sav", "Cotton Lane Fabrics", "Card payment", 1_846_50, false, 125),
         Row("sav", "City Power", "Bill payment", 1_310_00, false, 172),
-        Row("sav", "Studio Lumen", "Design invoice", 6_400_00, true, 220),
-        Row("sav", "Page & Co Books", "Card payment", 749_00, false, 269),
+        Row("sav", "Hillview School", "Uniform order", 6_400_00, true, 220),
+        Row("sav", "Swift Machine Repair", "Card payment", 749_00, false, 269),
         Row("sav", "Arjun Nair", "Transfer to ••7025", 5_000_00, false, 316, true),
-        Row("sav", "Cinema Nine", "UPI payment", 420_00, false, 340),
-        Row("sav", "Refund: Loom Store", "Card refund", 1_099_00, true, 410),
-        Row("hol", "Loom Traders", "Cash deposit", 200_00, true, 700),
+        Row("sav", "Parcel Point", "UPI payment", 420_00, false, 340),
+        Row("sav", "Refund: Lining Store", "Card refund", 1_099_00, true, 410),
+        Row("hol", "Counter sales", "Cash deposit", 200_00, true, 700),
         Row("hol", "Opening deposit", "Cash deposit", 1_000_00, true, 2100),
     )
 
@@ -48,7 +48,7 @@ object Seed {
             )
         }
         return BankState(
-            customerName = "Asha Varma",
+            customerName = "Needle & Bloom Tailors",
             accounts = accounts,
             transactions = transactions,
             beneficiaries = listOf(
