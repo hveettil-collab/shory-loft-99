@@ -154,7 +154,7 @@ fun LoginScreen(repo: BankRepository, session: Session, onBiometric: (() -> Unit
                     )
                     QuickBalance(state.totalPaise, showBalance) { asking = PinPurpose.BALANCE }
                 }
-                Banners(Modifier.padding(vertical = Space.md))
+                Banners(Modifier.padding(top = Space.md, bottom = Space.sm))
                 LoginCard(
                     methods, method,
                     onSelect = {
@@ -397,7 +397,7 @@ private fun LoginCard(
                         drawPath(line, Palette.Ember, style = Stroke(3.dp.toPx()))
                     }
                     .padding(horizontal = Space.lg)
-                    .padding(top = dipDepth + Space.md, bottom = Space.lg),
+                    .padding(top = dipDepth + Space.xs, bottom = Space.lg),
                 Arrangement.spacedBy(Space.md),
             ) {
                 Row(Modifier.fillMaxWidth().selectableGroup(), verticalAlignment = Alignment.CenterVertically) {
@@ -462,7 +462,7 @@ private fun Shortcuts(onOpen: (String) -> Unit) {
             shadowElevation = 6.dp,
         ) {
             Column(
-                Modifier.navigationBarsPadding().padding(horizontal = Space.lg).padding(top = Space.md, bottom = Space.sm),
+                Modifier.navigationBarsPadding().padding(horizontal = Space.lg).padding(vertical = Space.sm),
                 Arrangement.spacedBy(Space.xs),
                 Alignment.CenterHorizontally,
             ) {
