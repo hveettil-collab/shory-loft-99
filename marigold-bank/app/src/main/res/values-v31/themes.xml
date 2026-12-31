@@ -1,0 +1,8 @@
+<resources>
+    <!-- Android 12+ shows its own icon splash first. Blank it so the app's animation starts clean. -->
+    <style name="Theme.Marigold" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/launch_background</item>
+        <item name="android:windowSplashScreenBackground">@color/launch_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_blank</item>
+    </style>
+</resources>
