@@ -161,7 +161,7 @@ class FlowTest {
     @Test fun `explore opens the app without a PIN`() {
         tap("Explore")
         tap("Explore without a PIN")
-        compose.onNodeWithText("Needle & Bloom Tailors").assertIsDisplayed()
+        compose.onNodeWithText("ABC Studio").assertIsDisplayed()
     }
 
     @Test fun `login shortcuts open and come back`() {
@@ -177,7 +177,7 @@ class FlowTest {
         shot("16-login-small")
         compose.onNodeWithText("Mobile recharge").performScrollTo().assertIsDisplayed()
         login()
-        compose.onNodeWithText("Needle & Bloom Tailors").assertIsDisplayed()
+        compose.onNodeWithText("ABC Studio").assertIsDisplayed()
     }
 
     @Test fun `new payee is checked, then saved`() {

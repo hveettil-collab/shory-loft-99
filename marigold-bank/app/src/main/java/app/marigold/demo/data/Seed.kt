@@ -48,7 +48,7 @@ object Seed {
             )
         }
         return BankState(
-            customerName = "Needle & Bloom Tailors",
+            customerName = "ABC Studio",
             accounts = accounts,
             transactions = transactions,
             beneficiaries = listOf(
